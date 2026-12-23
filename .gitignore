@@ -1,0 +1,14 @@
+.env
+assets/*.pdf
+data/*.sqlite3
+reports/*.md
+__pycache__/
+*.pyc
+vendor/
+data/
+.venv/
+reports/.etapas.json
+config/profile.json
+data/archive/
+data/backups/
+data/audit.log

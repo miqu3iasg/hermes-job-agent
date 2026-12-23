@@ -1,0 +1,140 @@
+{
+ "google_queries": [
+  "\"desenvolvedor backend Java\" \"pleno\" remoto Brasil -site:gupy.io -site:linkedin.com/jobs",
+  "\"pessoa desenvolvedora\" Java \"Spring Boot\" vaga remoto after:{14d}",
+  "site:linkedin.com/posts \"Java\" \"vaga\" \"pleno\" recrutador Brasil",
+  "site:github.com/backend-br/vagas/issues Java pleno remoto",
+  "site:remotar.com.br Java backend pleno",
+  "site:nerdin.com.br Java backend pleno home office",
+  "\"backend Java\" \"envie seu currículo\" remoto Brasil",
+  "\"desenvolvedor Java\" \"trabalhe conosco\" startup Brasil remoto"
+ ],
+ "lookback_days": 14,
+ "queries": [
+  "desenvolvedor backend Java pleno remoto Brasil",
+  "desenvolvedor Java júnior remoto Brasil Spring Boot",
+  "backend developer Java pleno CLT remoto",
+  "pessoa desenvolvedora backend Java Spring Boot vaga",
+  "Java backend engineer Brazil remote junior mid-level"
+ ],
+ "sources": [
+  {
+   "enabled": true,
+   "name": "GitHub backend-br/vagas",
+   "notes": "Issues públicas de vagas backend no Brasil; coletor automático via API pública.",
+   "priority": 1,
+   "repo": "backend-br/vagas",
+   "type": "github_issues"
+  },
+  {
+   "enabled": true,
+   "name": "GitHub frontendbr/vagas",
+   "notes": "Full-stack com foco backend pode aparecer; filtrar por Java.",
+   "priority": 3,
+   "repo": "frontendbr/vagas",
+   "type": "github_issues"
+  },
+  {
+   "enabled": true,
+   "name": "Remotar",
+   "notes": "Buscar Java, backend, pleno, júnior; abrir vagas recentes e extrair link original quando houver.",
+   "priority": 1,
+   "type": "browser",
+   "url": "https://remotar.com.br"
+  },
+  {
+   "enabled": true,
+   "name": "Nerdin Vagas",
+   "notes": "Filtro Java + back end + home office; também variar pleno/júnior.",
+   "priority": 1,
+   "type": "browser",
+   "url": "https://www.nerdin.com.br/vagas.php?UF=HO&Plataforma=java&Especialidade=back+end"
+  },
+  {
+   "enabled": true,
+   "name": "Indeed Brasil",
+   "notes": "Descoberta no browser; não automatizar login nem candidatura dentro do Indeed sem revisão.",
+   "priority": 2,
+   "type": "browser",
+   "url": "https://br.indeed.com/jobs?q=desenvolvedor+backend+java+pleno&l=Brasil&fromage=14"
+  },
+  {
+   "enabled": true,
+   "name": "LinkedIn posts orgânicos",
+   "notes": "Buscar posts públicos de recrutadores via Google e, se logado manualmente, busca de posts no LinkedIn. Nunca automatizar Easy Apply, mensagens ou conexões.",
+   "priority": 1,
+   "type": "browser_search"
+  },
+  {
+   "enabled": true,
+   "name": "Google busca avançada",
+   "notes": "Queries com site:, intitle:, after: e termos de contratação direta.",
+   "priority": 1,
+   "type": "browser_search"
+  },
+  {
+   "enabled": true,
+   "name": "ProgramaThor",
+   "notes": "Board brasileiro de devs com filtros por stack.",
+   "priority": 2,
+   "type": "browser",
+   "url": "https://programathor.com.br/jobs"
+  },
+  {
+   "enabled": true,
+   "name": "eu.dev.br vagas",
+   "notes": "Agregador brasileiro de vagas tech remotas/híbridas.",
+   "priority": 2,
+   "type": "browser",
+   "url": "https://eu.dev.br/vagas/"
+  },
+  {
+   "enabled": true,
+   "name": "APinfo",
+   "notes": "Fonte antiga de TI no Brasil; conferir data e legitimidade.",
+   "priority": 3,
+   "type": "browser",
+   "url": "https://www.apinfo.com"
+  },
+  {
+   "enabled": true,
+   "name": "trampos",
+   "notes": "Carreiras digitais; filtrar backend/Java.",
+   "priority": 3,
+   "type": "browser",
+   "url": "https://trampos.co"
+  },
+  {
+   "enabled": true,
+   "name": "Wellfound",
+   "notes": "Startups remotas; conferir se aceita Brasil e inglês exigido.",
+   "priority": 3,
+   "type": "browser",
+   "url": "https://wellfound.com/jobs"
+  },
+  {
+   "enabled": true,
+   "name": "We Work Remotely",
+   "notes": "Remoto global; conferir residência e fuso.",
+   "priority": 3,
+   "type": "browser",
+   "url": "https://weworkremotely.com"
+  },
+  {
+   "enabled": true,
+   "name": "Remote OK",
+   "notes": "Agregador remoto global; conferir se aceita Brasil.",
+   "priority": 3,
+   "type": "browser",
+   "url": "https://remoteok.com"
+  },
+  {
+   "enabled": true,
+   "name": "Comunidades dev",
+   "notes": "He4rt, comunidades Java/Kotlin Brasil, Discord/Slack/Telegram e r/brdev quando acessíveis publicamente; respeitar regras e não fazer spam.",
+   "priority": 2,
+   "type": "browser_manual"
+  }
+ ],
+ "version": 1
+}

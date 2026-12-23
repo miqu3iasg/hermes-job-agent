@@ -1,0 +1,73 @@
+# portals.yml do career-ops, pré-configurado para Backend Java Júnior/Pleno.
+# O setup.sh copia este arquivo para vendor/career-ops/portals.yml se ele
+# ainda não existir. Ajuste à vontade: o scan usa title_filter para filtrar
+# os títulos e tracked_companies/search_queries para descobrir vagas.
+# Referência completa: vendor/career-ops/templates/portals.example.yml
+
+title_filter:
+  positive:
+    - "Java"
+    - "Backend"
+    - "Back-end"
+    - "Back End"
+    - "Spring Boot"
+    - "Pessoa Desenvolvedora"
+    - "Desenvolvedor de Software"
+    - "Software Developer"
+    - "Software Engineer"
+    - "Engenheiro de Software"
+  negative:
+    - "word:Sênior"
+    - "word:Senior"
+    - "word:Sr"
+    - "Especialista"
+    - "Specialist"
+    - "Principal"
+    - "Staff"
+    - "word:Lead"
+    - "Arquiteto"
+    - "Architect"
+    - "Front-end"
+    - "Frontend"
+    - "word:QA"
+    - "word:Data"
+    - "word:Dados"
+
+search_queries:
+  - query: "desenvolvedor backend Java pleno remoto Brasil"
+  - query: "desenvolvedor Java júnior Spring Boot remoto"
+  - query: "backend developer Java pleno CLT remoto Brasil"
+
+tracked_companies:
+  - name: C6 Bank
+    careers_url: https://job-boards.greenhouse.io/c6bank
+    enabled: true
+  - name: BTG Pactual
+    careers_url: https://job-boards.greenhouse.io/btgpactual
+    enabled: true
+  - name: Inter
+    careers_url: https://job-boards.greenhouse.io/inter
+    enabled: true
+  - name: CI&T
+    careers_url: https://jobs.lever.co/ciandt
+    enabled: true
+  - name: Nubank
+    careers_url: https://jobs.ashbyhq.com/nubank
+    enabled: true
+  - name: iFood
+    careers_url: https://job-boards.greenhouse.io/ifoodcarreiras
+    enabled: true
+  # Empresas FORA dos 22 boards da etapa 1 (verificadas respondendo nos ATS
+  # em 2026-12-19): é aqui que a etapa 3 agrega cobertura de verdade.
+  - name: GitLab
+    careers_url: https://job-boards.greenhouse.io/gitlab
+    enabled: true
+  - name: Canonical
+    careers_url: https://job-boards.greenhouse.io/canonical
+    enabled: true
+  - name: Remote.com
+    careers_url: https://job-boards.greenhouse.io/remote
+    enabled: true
+  - name: Deel
+    careers_url: https://jobs.ashbyhq.com/deel
+    enabled: true

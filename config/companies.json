@@ -1,0 +1,374 @@
+{
+  "_comment": "Registro expansível de empresas-alvo. Adicione pela CLI: companies add --name Empresa --ats greenhouse --slug empresa --tags brasil,fintech --priority 1. Campos: name, ats, slug, enabled, priority, tags, careers_url, notes, added_at, last_checked_at, last_jobs_found.",
+  "companies": [
+    {
+      "name": "BTG Pactual",
+      "ats": "greenhouse",
+      "slug": "btgpactual",
+      "enabled": true,
+      "priority": 1,
+      "tags": [
+        "banco",
+        "brasil",
+        "java"
+      ],
+      "careers_url": "",
+      "notes": "Board verificado com muitas vagas e menções a Java",
+      "added_at": "2026-12-18T22:43:37.786987+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 215
+    },
+    {
+      "name": "C6 Bank",
+      "ats": "greenhouse",
+      "slug": "c6bank",
+      "enabled": true,
+      "priority": 1,
+      "tags": [
+        "banco",
+        "brasil",
+        "java"
+      ],
+      "careers_url": "",
+      "notes": "Board verificado no Brasil",
+      "added_at": "2026-12-18T22:34:57.848026+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 171
+    },
+    {
+      "name": "CI&T",
+      "ats": "lever",
+      "slug": "ciandt",
+      "enabled": true,
+      "priority": 1,
+      "tags": [
+        "brasil",
+        "consultoria",
+        "java"
+      ],
+      "careers_url": "",
+      "notes": "Consultoria brasileira; board com vagas backend Java",
+      "added_at": "2026-12-18T22:34:57.069561+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 65
+    },
+    {
+      "name": "Inter",
+      "ats": "greenhouse",
+      "slug": "inter",
+      "enabled": true,
+      "priority": 1,
+      "tags": [
+        "banco",
+        "brasil",
+        "java"
+      ],
+      "careers_url": "",
+      "notes": "Board verificado com vagas Java/Spring no Brasil",
+      "added_at": "2026-12-18T22:34:57.523403+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 83
+    },
+    {
+      "name": "Ebanx",
+      "ats": "greenhouse",
+      "slug": "ebanx",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "brasil",
+        "fintech",
+        "pagamentos"
+      ],
+      "careers_url": "",
+      "notes": "Empresa brasileira de pagamentos",
+      "added_at": "2026-12-18T22:43:37.787081+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 50
+    },
+    {
+      "name": "Flash",
+      "ats": "lever",
+      "slug": "flashapp",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "brasil",
+        "fintech",
+        "hrtech"
+      ],
+      "careers_url": "",
+      "notes": "Board Lever verificado.",
+      "added_at": "2026-12-18T22:34:57.413629+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 15
+    },
+    {
+      "name": "iFood",
+      "ats": "greenhouse",
+      "slug": "ifoodcarreiras",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "backend",
+        "brasil",
+        "foodtech",
+        "java"
+      ],
+      "careers_url": "",
+      "notes": "Board Greenhouse verificado; backend Java/Kotlin/Go, senioridade tende a senior.",
+      "added_at": "2026-12-18T22:34:57.631849+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 71
+    },
+    {
+      "name": "Nubank",
+      "ats": "ashby",
+      "slug": "nubank",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "banco",
+        "brasil",
+        "fintech"
+      ],
+      "careers_url": "",
+      "notes": "Empresa brasileira; engenharia usa várias linguagens",
+      "added_at": "2026-12-18T22:34:58.175735+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 89
+    },
+    {
+      "name": "QuintoAndar",
+      "ats": "greenhouse",
+      "slug": "quintoandar",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "brasil",
+        "proptech"
+      ],
+      "careers_url": "",
+      "notes": "Empresa brasileira",
+      "added_at": "2026-12-18T22:34:57.955546+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 84
+    },
+    {
+      "name": "Swile",
+      "ats": "lever",
+      "slug": "swile",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "beneficios",
+        "contrata-brasil"
+      ],
+      "careers_url": "",
+      "notes": "Operação no Brasil; backend Java/Kotlin",
+      "added_at": "2026-12-18T22:34:57.304456+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 24
+    },
+    {
+      "name": "Truelogic",
+      "ats": "ashby",
+      "slug": "truelogic",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "consultoria",
+        "contrata-brasil"
+      ],
+      "careers_url": "",
+      "notes": "Consultoria com vagas backend para Brasil/LATAM",
+      "added_at": "2026-12-18T22:43:37.787108+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 60
+    },
+    {
+      "name": "Trustly",
+      "ats": "ashby",
+      "slug": "trustly",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "contrata-brasil",
+        "fintech",
+        "pagamentos"
+      ],
+      "careers_url": "",
+      "notes": "Global com operação e vagas Java no Brasil",
+      "added_at": "2026-12-18T22:43:37.787093+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 39
+    },
+    {
+      "name": "Wellhub",
+      "ats": "greenhouse",
+      "slug": "gympass",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "brasil",
+        "healthtech"
+      ],
+      "careers_url": "",
+      "notes": "Origem brasileira; slug antigo Gympass",
+      "added_at": "2026-12-18T22:34:57.739138+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 68
+    },
+    {
+      "name": "XP Inc.",
+      "ats": "greenhouse",
+      "slug": "xpinc",
+      "enabled": true,
+      "priority": 2,
+      "tags": [
+        "brasil",
+        "fintech"
+      ],
+      "careers_url": "",
+      "notes": "Empresa brasileira",
+      "added_at": "2026-12-18T22:43:37.787067+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 106
+    },
+    {
+      "name": "Neon",
+      "ats": "lever",
+      "slug": "neon",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "banco",
+        "brasil",
+        "fintech"
+      ],
+      "careers_url": "",
+      "notes": "Fintech brasileira",
+      "added_at": "2026-12-18T22:34:57.197714+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 6
+    },
+    {
+      "name": "RD Station",
+      "ats": "greenhouse",
+      "slug": "rdstation",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "brasil",
+        "marketing",
+        "saas"
+      ],
+      "careers_url": "",
+      "notes": "Empresa brasileira",
+      "added_at": "2026-12-18T22:43:37.787183+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 1
+    },
+    {
+      "name": "Serasa Experian",
+      "ats": "smartrecruiters",
+      "slug": "experian",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "contrata-brasil",
+        "dados",
+        "fintech"
+      ],
+      "careers_url": "",
+      "notes": "Board global Experian com vagas no Brasil",
+      "added_at": "2026-12-18T22:43:37.787233+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 383
+    },
+    {
+      "name": "Stark Bank",
+      "ats": "lever",
+      "slug": "starkbank",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "banco",
+        "brasil",
+        "fintech"
+      ],
+      "careers_url": "",
+      "notes": "Banco brasileiro para empresas",
+      "added_at": "2026-12-18T22:34:58.288656+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 4
+    },
+    {
+      "name": "Stone",
+      "ats": "greenhouse",
+      "slug": "stone",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "brasil",
+        "fintech",
+        "pagamentos"
+      ],
+      "careers_url": "",
+      "notes": "Empresa brasileira",
+      "added_at": "2026-12-18T22:43:37.787120+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 209
+    },
+    {
+      "name": "Thoughtworks",
+      "ats": "ashby",
+      "slug": "thoughtworks",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "consultoria",
+        "contrata-brasil"
+      ],
+      "careers_url": "",
+      "notes": "Consultoria global com operação no Brasil",
+      "added_at": "2026-12-18T22:43:37.787197+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 45
+    },
+    {
+      "name": "Tilt / Blipay",
+      "ats": "ashby",
+      "slug": "tilthq",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "contrata-brasil",
+        "fintech"
+      ],
+      "careers_url": "",
+      "notes": "Blipay é unidade brasileira da Tilt",
+      "added_at": "2026-12-18T22:43:37.787245+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 23
+    },
+    {
+      "name": "VTEX",
+      "ats": "greenhouse",
+      "slug": "vtex",
+      "enabled": true,
+      "priority": 3,
+      "tags": [
+        "brasil",
+        "ecommerce",
+        "saas"
+      ],
+      "careers_url": "",
+      "notes": "Empresa brasileira",
+      "added_at": "2026-12-18T22:34:58.066329+00:00",
+      "last_checked_at": "2026-12-23T15:00:09.613531+00:00",
+      "last_jobs_found": 32
+    }
+  ],
+  "version": 2
+}

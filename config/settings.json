@@ -1,0 +1,12 @@
+{
+  "_comment": "Projeto audit-only: coleta, avalia e gera report; quem aplica é o usuário, manualmente. Fonte de verdade: máquina do usuário com Hermes às 17:00 America/Bahia. Confirme os IDs de modelo NIM na sua conta antes de usar --use-nim.",
+  "audit_min_score": 60,
+  "review_min_score": 55,
+  "max_job_age_days": 14,
+  "nim_base_url": "https://integrate.api.nvidia.com/v1",
+  "nim_fast_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "nim_strong_model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "collect_workers": 8,
+  "nim_max_calls_per_round": 20,
+  "nim_timeout_seconds": 45
+}

@@ -1,0 +1,23 @@
+name,ats,slug,tags,priority,careers_url,notes,last_jobs_found
+BTG Pactual,greenhouse,btgpactual,banco;brasil;java,1,,Board verificado com muitas vagas e menções a Java,221
+C6 Bank,greenhouse,c6bank,banco;brasil;java,1,,Board verificado no Brasil,169
+CI&T,lever,ciandt,brasil;consultoria;java,1,,Consultoria brasileira; board com vagas backend Java,66
+Inter,greenhouse,inter,banco;brasil;java,1,,Board verificado com vagas Java/Spring no Brasil,80
+Ebanx,greenhouse,ebanx,brasil;fintech;pagamentos,2,,Empresa brasileira de pagamentos,46
+Flash,lever,flashapp,brasil;fintech;hrtech,2,,Board Lever verificado.,15
+iFood,greenhouse,ifoodcarreiras,backend;brasil;foodtech;java,2,,"Board Greenhouse verificado; backend Java/Kotlin/Go, senioridade tende a senior.",80
+Nubank,ashby,nubank,banco;brasil;fintech,2,,Empresa brasileira; engenharia usa várias linguagens,91
+QuintoAndar,greenhouse,quintoandar,brasil;proptech,2,,Empresa brasileira,90
+Truelogic,ashby,truelogic,consultoria;contrata-brasil,2,,Consultoria com vagas backend para Brasil/LATAM,74
+Trustly,ashby,trustly,contrata-brasil;fintech;pagamentos,2,,Global com operação e vagas Java no Brasil,42
+Wellhub,greenhouse,gympass,brasil;healthtech,2,,Origem brasileira; slug antigo Gympass,73
+XP Inc.,greenhouse,xpinc,brasil;fintech,2,,Empresa brasileira,105
+Neon,lever,neon,banco;brasil;fintech,3,,Fintech brasileira,6
+RD Station,greenhouse,rdstation,brasil;marketing;saas,3,,Empresa brasileira,2
+Serasa Experian,smartrecruiters,experian,contrata-brasil;dados;fintech,3,,Board global Experian com vagas no Brasil,100
+Stark Bank,lever,starkbank,banco;brasil;fintech,3,,Banco brasileiro para empresas,4
+Stone,greenhouse,stone,brasil;fintech;pagamentos,3,,Empresa brasileira,200
+Swile,lever,swile,beneficios;contrata-brasil,3,,Operação no Brasil; backend Java/Kotlin,22
+Thoughtworks,ashby,thoughtworks,consultoria;contrata-brasil,3,,Consultoria global com operação no Brasil,54
+Tilt / Blipay,ashby,tilthq,contrata-brasil;fintech,3,,Blipay é unidade brasileira da Tilt,25
+VTEX,greenhouse,vtex,brasil;ecommerce;saas,3,,Empresa brasileira,33
