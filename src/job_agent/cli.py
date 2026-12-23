@@ -81,8 +81,8 @@ def round_lock():
     except OSError:
         fh.close()
         raise RuntimeError(
-            "outra rodada do job-agent já está em execução nesta pasta; "
-            "aguarde terminar (lock em data/.rodada.lock)"
+            "another job-agent round is already running in this folder; "
+            "wait for it to finish (lock at data/.rodada.lock)"
         )
     try:
         yield
@@ -149,10 +149,10 @@ def auto_sync_profile() -> None:
     result = sync_profile_from_resume()
     if result["synced"]:
         print(
-            f"Currículo atualizado: critérios sincronizados (+{result['added']} -{result['removed']})."
+            f"Resume updated: criteria synced (+{result['added']} -{result['removed']})."
         )
     elif result["changed"]:
-        print(f"AVISO: {result['reason']}")
+        print(f"WARNING: {result['reason']}")
 
 
 def derive_profile_summary(profile: dict) -> str:
@@ -172,8 +172,8 @@ def derive_profile_summary(profile: dict) -> str:
     skills = ", ".join(profile.get("skills_strong", [])[:10])
     levels = "/".join(profile.get("target_levels", ["júnior", "pleno"]))
     return (
-        f"{profile.get('headline', 'Desenvolvedor backend')} ({levels}). "
-        f"Skills: {skills}. Em estudo: {', '.join(profile.get('skills_studying', []))}."
+        f"{profile.get('headline', 'Backend developer')} ({levels}). "
+        f"Skills: {skills}. Studying: {', '.join(profile.get('skills_studying', []))}."
     )[:600]
 
 
@@ -248,7 +248,7 @@ def evaluate_all(
         save_evaluation(conn, row["id"], ev, commit=False)
     conn.commit()
     if stats is not None:
-        stats["nim"] = nim.status if use_nim else "não solicitado"
+        stats["nim"] = nim.status if use_nim else "not requested"
     if use_nim:
         print(f"NIM: {nim.status}")
     return len(rows)
@@ -311,11 +311,11 @@ def run_collect(args, mark_stage: bool = True) -> tuple[int, dict, list]:
     registry = load_registry(COMPANIES_PATH)
     if getattr(args, "reevaluate_only", False):
         evaluated = evaluate_all(conn, profile, settings, use_nim=args.use_nim)
-        print(f"Reavaliadas: {evaluated} | audit-only (nenhuma candidatura enviada)")
+        print(f"Reevaluated: {evaluated} | audit-only (no application submitted)")
         write_report(
             conn, stage=None, max_age_days=int(settings.get("max_job_age_days", 14))
         )
-        write_run_summary(conn, f"reevaluate: {evaluated} vagas")
+        write_run_summary(conn, f"reevaluate: {evaluated} jobs")
         return EXIT_OK, {"avaliadas": evaluated}, []
 
     jobs, errors = collect_ats(
@@ -333,16 +333,16 @@ def run_collect(args, mark_stage: bool = True) -> tuple[int, dict, list]:
         conn, profile, settings, use_nim=args.use_nim, stats=nim_stats
     )
     print(
-        f"Coletadas: {len(jobs)} | novas: {new} | avaliadas: {evaluated} | "
-        f"audit-only (nenhuma candidatura enviada)"
+        f"Collected: {len(jobs)} | new: {new} | evaluated: {evaluated} | "
+        f"audit-only (no application submitted)"
     )
     for err in errors:
-        print(f"ERRO board {err['ats']}/{err['slug']}: {err['error']}")
+        print(f"ERROR board {err['ats']}/{err['slug']}: {err['error']}")
     counts = {
-        "coletadas": len(jobs),
-        "novas": new,
-        "boards_com_erro": len(errors),
-        "nim": nim_stats.get("nim", "não solicitado"),
+        "collected": len(jobs),
+        "new": new,
+        "boards_with_error": len(errors),
+        "nim": nim_stats.get("nim", "not requested"),
     }
     error_lines = [f"{e['ats']}/{e['slug']}: {e['error']}" for e in errors]
     total_boards = sum(1 for c in registry["companies"] if c.get("enabled", True))
@@ -354,8 +354,8 @@ def run_collect(args, mark_stage: bool = True) -> tuple[int, dict, list]:
         status, code = "parcial", EXIT_PARTIAL if errors else EXIT_OK
         if mark_stage and not errors:
             error_lines.append(
-                "GitHub Issues não coletado neste comando "
-                "(use audit --collect para a etapa 1 completa)"
+                "GitHub Issues not collected in this command "
+                "(use audit --collect for stage 1 complete)"
             )
     else:
         status, code = "ok", EXIT_OK
@@ -370,7 +370,7 @@ def run_collect(args, mark_stage: bool = True) -> tuple[int, dict, list]:
         )
     write_run_summary(
         conn,
-        f"collect: {len(jobs)} coletadas, {new} novas, {len(errors)} boards com erro",
+        f"collect: {len(jobs)} collected, {new} new, {len(errors)} boards with error",
         status=status,
         exit_code=code,
     )
@@ -400,7 +400,7 @@ def run_demo(args) -> tuple[int, dict, list]:
             "SELECT score, decision, title FROM jobs ORDER BY score DESC"
         ):
             print(f"- [{row['score']}] {row['decision']}: {row['title']}")
-    print("Demo isolado: nada foi gravado no banco real nem na nota do dia.")
+    print("Isolated demo: nothing was written to the real database or daily note.")
     return EXIT_OK, {"demo": len(jobs)}, []
 
 
@@ -430,25 +430,25 @@ def write_run_summary(conn, event: str, status: str = "ok", exit_code: int = 0) 
     record_run(conn, event.split(":")[0], status, event, exit_code)
     append_log(f"{event} | status={status} exit={exit_code}")
     lines = [
-        "# Resumo da rodada",
+        "# Round Summary",
         "",
-        f"Gerado em {datetime.now(LOCAL_TZ).isoformat(timespec='seconds')} (America/Bahia)",
-        f"Evento: {event}",
+        f"Generated at {datetime.now(LOCAL_TZ).isoformat(timespec='seconds')} (America/Bahia)",
+        f"Event: {event}",
         "",
-        f"Fila principal: {counts.get('priority', 0) + counts.get('auto_apply', 0) + counts.get('review', 0)} | "
-        f"manual antiga: {counts.get('manual_old', 0)} | descartadas: {counts.get('discard', 0)}",
-        "Report completo: reports/auditoria-vagas.md (aplicação é manual, vaga por vaga).",
+        f"Main queue: {counts.get('priority', 0) + counts.get('auto_apply', 0) + counts.get('review', 0)} | "
+        f"old manual: {counts.get('manual_old', 0)} | discarded: {counts.get('discard', 0)}",
+        "Full report: reports/auditoria-vagas.md (application is manual, one job at a time).",
         "",
-        "## Top vagas da fila principal",
+        "## Top jobs in the main queue",
         "",
     ]
     for score, company, title, url in top:
         lines.append(f"- {score} — {title} @ {company}: {url}")
     if not top:
-        lines.append("- Nenhuma vaga na fila principal.")
+        lines.append("- No jobs in the main queue.")
     path = ROOT / "reports" / "resumo-rodada.md"
     atomic_write_text(path, "\n".join(lines) + "\n")
-    print(f"Resumo: {path}")
+    print(f"Summary: {path}")
     return path
 
 
@@ -497,13 +497,13 @@ def run_companies(args) -> int:
     registry = load_registry(COMPANIES_PATH)
     if args.action == "list":
         if not registry["companies"]:
-            print("Nenhuma empresa-alvo cadastrada ainda.")
+            print("No target companies registered yet.")
         for c in registry["companies"]:
-            state = "ativa" if c.get("enabled", True) else "pausada"
-            extra = f" ERRO: {c['last_error']}" if c.get("last_error") else ""
+            state = "active" if c.get("enabled", True) else "paused"
+            extra = f" ERROR: {c['last_error']}" if c.get("last_error") else ""
             print(
                 f"[{state}] p{c.get('priority', 3)} {c['name']} — {c['ats']}/{c['slug']} "
-                f"tags={','.join(c.get('tags', []))} vagas={c.get('last_jobs_found')}{extra}"
+                f"tags={','.join(c.get('tags', []))} jobs={c.get('last_jobs_found')}{extra}"
             )
         return EXIT_OK
     if args.action == "add":
@@ -519,23 +519,23 @@ def run_companies(args) -> int:
         created = add_company(registry, company)
         save_registry(COMPANIES_PATH, registry)
         print(
-            f"{'Adicionada' if created else 'Atualizada'}: {company['name']} ({company['ats']}/{company['slug']})"
+            f"{'Added' if created else 'Updated'}: {company['name']} ({company['ats']}/{company['slug']})"
         )
         return EXIT_OK
     if args.action in {"enable", "disable"}:
         ok = set_enabled(registry, args.ats, args.slug, args.action == "enable")
         save_registry(COMPANIES_PATH, registry)
-        print("OK" if ok else "Empresa não encontrada")
+        print("OK" if ok else "Company not found")
         return EXIT_OK if ok else EXIT_FAIL
     if args.action == "remove":
         ok = remove_company(registry, args.ats, args.slug)
         save_registry(COMPANIES_PATH, registry)
-        print("Removida" if ok else "Empresa não encontrada")
+        print("Removed" if ok else "Company not found")
         return EXIT_OK if ok else EXIT_FAIL
     if args.action == "import-csv":
         added, updated = import_csv(registry, Path(args.file))
         save_registry(COMPANIES_PATH, registry)
-        print(f"Importação concluída: {added} adicionadas, {updated} atualizadas")
+        print(f"Import complete: {added} added, {updated} updated")
         return EXIT_OK
     if args.action == "validate":
         settings = load_json(ROOT / "config" / "settings.json")
@@ -552,8 +552,8 @@ def run_companies(args) -> int:
         for c in registry["companies"]:
             if c.get("enabled", True):
                 print(
-                    f"{c['name']}: {counts.get((c['ats'], c['slug']), 0)} vagas"
-                    + (f" (ERRO: {c['last_error']})" if c.get("last_error") else "")
+                    f"{c['name']}: {counts.get((c['ats'], c['slug']), 0)} jobs"
+                    + (f" (ERROR: {c['last_error']})" if c.get("last_error") else "")
                 )
         return EXIT_PARTIAL if errors else EXIT_OK
     return EXIT_FAIL
@@ -596,24 +596,24 @@ def ingest_jobs(
     skipped = int(stats.get("skipped", 0))
     errors = list(stats.get("errors", [])) + list(extra_errors or [])
     print(
-        f"Descobertas: {len(jobs)} | novas: {new} | puladas/inválidas: {skipped} | "
-        f"avaliadas: {evaluated} | audit-only (nenhuma candidatura enviada)"
+        f"Discovered: {len(jobs)} | new: {new} | skipped/invalid: {skipped} | "
+        f"evaluated: {evaluated} | audit-only (no application submitted)"
     )
     for err in errors:
-        print(f"ERRO: {err}")
+        print(f"ERROR: {err}")
     if stage_status is None:
         if not jobs:
             stage_status = "falhou"
-            errors.append("nenhuma vaga válida importada nesta etapa")
+            errors.append("no valid jobs imported in this stage")
         elif errors or skipped:
             stage_status = "parcial"
         else:
             stage_status = "ok"
     counts = {
-        "descobertas": len(jobs),
-        "novas": new,
-        "puladas": skipped,
-        "nim": stats.get("nim") or "não solicitado",
+        "discovered": len(jobs),
+        "new": new,
+        "skipped": skipped,
+        "nim": stats.get("nim") or "not requested",
     }
     write_report(
         conn,
@@ -625,7 +625,7 @@ def ingest_jobs(
     )
     write_run_summary(
         conn,
-        f"discover/{stage}: {len(jobs)} descobertas, {new} novas, "
+        f"discover/{stage}: {len(jobs)} discovered, {new} new, "
         f"status {stage_status}",
         status=stage_status,
         exit_code={"ok": EXIT_OK, "parcial": EXIT_PARTIAL, "falhou": EXIT_FAIL}[
@@ -651,7 +651,7 @@ def run_discover(args) -> int:
     """
     sources = load_json(ROOT / "config" / "sources.json")
     if args.action == "plan":
-        print("Fontes de descoberta fora das empresas mapeadas:")
+        print("Discovery sources outside mapped companies:")
         for s in sorted(sources["sources"], key=lambda x: x.get("priority", 3)):
             if s.get("enabled", True):
                 print(
@@ -660,13 +660,13 @@ def run_discover(args) -> int:
         from datetime import timedelta
 
         cutoff = (datetime.now(LOCAL_TZ).date() - timedelta(days=14)).isoformat()
-        print("\nQueries Google (after: calculado para 14 dias atrás):")
+        print("\nGoogle queries (after: calculated for 14 days ago):")
         for q in sources.get("google_queries", []):
             print(
                 f"- {re.sub(r'after:(\{14d\}|\d{4}-\d{2}-\d{2})', f'after:{cutoff}', q)}"
             )
         if sources.get("queries"):
-            print("\nQueries gerais de busca:")
+            print("\nGeneral search queries:")
             for q in sources["queries"]:
                 print(f"- {q}")
         return EXIT_OK
@@ -681,8 +681,8 @@ def run_discover(args) -> int:
             stats=stats,
             stage_status="parcial" if jobs else "falhou",
             extra_errors=[
-                "boards ATS não coletados neste comando "
-                "(use audit --collect para a etapa 1 completa)"
+                "boards ATS not collected in this command "
+                "(use audit --collect for stage 1 complete)"
             ],
         )
     if args.action == "import":
@@ -712,7 +712,7 @@ def run_discover(args) -> int:
             use_nim=args.use_nim,
             stats=stats,
             stage_status="parcial" if jobs else "falhou",
-            extra_errors=["só alertas de email; busca do Hermes no browser não rodou"],
+            extra_errors=["email alerts only; Hermes browser search did not run"],
         )
     return EXIT_FAIL
 
@@ -731,7 +731,7 @@ def _vendor_version() -> str:
             text=True,
             timeout=10,
         )
-        return out.stdout.strip() or "desconhecida"
+        return out.stdout.strip() or "unknown"
     except Exception:
         return "desconhecida"
 
@@ -768,7 +768,7 @@ def _mark_stage_failed(stage: str, reason: str) -> None:
         stage_errors=[reason],
         max_age_days=int(settings.get("max_job_age_days", 14)),
     )
-    print(f"ERRO: {reason}")
+    print(f"ERROR: {reason}")
 
 
 def run_career_ops_scan(args) -> int:
@@ -787,17 +787,17 @@ def run_career_ops_scan(args) -> int:
     auto_sync_profile()  # criteria synced BEFORE the stage (L1)
     pipeline = CAREER_OPS_DIR / "data" / "pipeline.md"
     if not CAREER_OPS_DIR.exists():
-        _mark_stage_failed("career-ops", "career-ops não instalado (rode ./setup.sh)")
+        _mark_stage_failed("career-ops", "career-ops not installed (run ./setup.sh)")
         return EXIT_FAIL
     stale_note = None
     if not args.skip_scan:
         if not shutil.which("node"):
             _mark_stage_failed(
-                "career-ops", "Node.js não encontrado (career-ops pede Node 22.13+)"
+                "career-ops", "Node.js not found (career-ops requires Node 22.13+)"
             )
             return EXIT_FAIL
         print(
-            f"Rodando scan do career-ops (vendor {_vendor_version()}, node scan.mjs)..."
+            f"Running career-ops scan (vendor {_vendor_version()}, node scan.mjs)..."
         )
         try:
             result = subprocess.run(
@@ -807,18 +807,18 @@ def run_career_ops_scan(args) -> int:
                 timeout=900,
             )
         except subprocess.TimeoutExpired:
-            _mark_stage_failed("career-ops", "scan.mjs excedeu 900s e foi encerrado")
+            _mark_stage_failed("career-ops", "scan.mjs exceeded 900s and was terminated")
             return EXIT_FAIL
         if result.returncode != 0:
             _mark_stage_failed(
                 "career-ops",
-                f"scan.mjs saiu com código {result.returncode}; pipeline antigo NÃO foi importado",
+                f"scan.mjs exited with code {result.returncode}; old pipeline NOT imported",
             )
             return EXIT_FAIL
     if not pipeline.exists():
         _mark_stage_failed(
             "career-ops",
-            f"pipeline não encontrado: {pipeline} (confira portals.yml no vendor)",
+            f"pipeline not found: {pipeline} (check portals.yml in vendor)",
         )
         return EXIT_FAIL
     if args.skip_scan:
@@ -827,7 +827,7 @@ def run_career_ops_scan(args) -> int:
         ) / 3600
         if age_hours > 24:
             stale_note = (
-                f"pipeline importado sem scan, gerado há {age_hours:.0f}h (dado velho)"
+                f"pipeline imported without scan, generated {age_hours:.0f}h ago (stale data)"
             )
     stats: dict = {}
     jobs = load_career_ops(pipeline, stats=stats)
@@ -893,7 +893,7 @@ def run_audit(args) -> int:
             max_age_days=int(settings.get("max_job_age_days", 14)),
         )
         for err in gh_errors:
-            print(f"ERRO GitHub: {err}")
+            print(f"ERROR GitHub: {err}")
     conn = connect()
     settings = load_json(ROOT / "config" / "settings.json")
     if args.use_nim and not args.collect:
@@ -917,12 +917,12 @@ def run_audit(args) -> int:
         in MAIN_DECISIONS
     ][:10]
     main = [(r["score"], r["company"], r["title"], r["url"]) for r in main]
-    print(f"\nFila principal ({len(main)} vagas no topo):")
+    print(f"\nMain queue ({len(main)} jobs at the top):")
     for score, company, title, url in main:
         print(f"- [{score}] {title} @ {company}: {url}")
     if not main:
-        print("- Nenhuma vaga na fila principal.")
-    print(f"\nAbra a nota do dia ({path}) e aplique manualmente, vaga por vaga.")
+        print("- No jobs in the main queue.")
+    print(f"\nOpen the daily note ({path}) and apply manually, one job at a time.")
     return code
 
 
@@ -946,7 +946,7 @@ def run_maintenance(args) -> int:
         old = sorted(backups.glob("jobs-*.sqlite3"))[:-7]
         for f in old:
             f.unlink(missing_ok=True)
-        print(f"Backup: {dest} (mantidos os 7 mais recentes)")
+        print(f"Backup: {dest} (kept the 7 most recent)")
         append_log(f"maintenance backup -> {dest.name}")
         return EXIT_OK
     if args.action == "prune":
@@ -959,8 +959,7 @@ def run_maintenance(args) -> int:
         conn.commit()
         conn.execute("VACUUM")
         print(
-            f"Poda: descrições removidas de {cur.rowcount} vagas descartadas "
-            f"com mais de {days} dias (dedupe/histórico preservados)."
+            f"Prune: descriptions removed from {cur.rowcount} discarded jobs older than {days} days (dedupe/history preserved)."
         )
         append_log(f"maintenance prune days={days} rows={cur.rowcount}")
         return EXIT_OK
@@ -985,9 +984,9 @@ def run_doctor(args) -> int:
     )
     checks.append(
         (
-            "pdftotext (sync do currículo)",
+            "pdftotext (resume sync)",
             bool(shutil.which("pdftotext")),
-            shutil.which("pdftotext") or "instale poppler-utils",
+            shutil.which("pdftotext") or "install poppler-utils",
             False,
         )
     )
@@ -1000,13 +999,13 @@ def run_doctor(args) -> int:
     ]:
         try:
             configs[rel] = load_json(ROOT / rel)
-            checks.append((rel, True, "JSON válido", True))
+            checks.append((rel, True, "valid JSON", True))
         except Exception as exc:
             checks.append((rel, False, str(exc)[:120], True))
     profile = configs.get("config/profile.json") or {}
     resume = ROOT / profile.get("resume_path", "")
     checks.append(
-        ("Currículo PDF", bool(profile) and resume.exists(), str(resume), True)
+        ("Resume PDF", bool(profile) and resume.exists(), str(resume), True)
     )
     settings = configs.get("config/settings.json") or {}
     for key in ("audit_min_score", "review_min_score", "max_job_age_days"):
@@ -1016,13 +1015,13 @@ def run_doctor(args) -> int:
     companies = configs.get("config/companies.json") or {}
     enabled = [c for c in companies.get("companies", []) if c.get("enabled", True)]
     bad_ats = [c for c in enabled if c.get("ats") not in SUPPORTED_ATS]
-    checks.append(("Empresas mapeadas ativas", bool(enabled), str(len(enabled)), True))
+    checks.append(("Active mapped companies", bool(enabled), str(len(enabled)), True))
     checks.append(
         (
-            "ATS das empresas suportados",
+            "Company ATS supported",
             not bad_ats,
             ", ".join(f"{c.get('name')}:{c.get('ats')}" for c in bad_ats)
-            or "todos suportados",
+            or "all supported",
             True,
         )
     )
@@ -1037,29 +1036,29 @@ def run_doctor(args) -> int:
             node_version = "?"
     checks.append(
         (
-            "Node 22.13+ (etapa career-ops)",
+            "Node 22.13+ (career-ops stage)",
             bool(node),
-            node_version or "não encontrado",
+            node_version or "not found",
             False,
         )
     )
     checks.append(
         (
-            "vendor/career-ops (etapa 3)",
+            "vendor/career-ops (stage 3)",
             CAREER_OPS_DIR.exists(),
-            f"versão {_vendor_version()}"
+            f"version {_vendor_version()}"
             if CAREER_OPS_DIR.exists()
-            else "rode ./setup.sh",
+            else "run ./setup.sh",
             False,
         )
     )
     checks.append(
         (
-            "portals.yml do career-ops",
+            "career-ops portals.yml",
             (CAREER_OPS_DIR / "portals.yml").exists(),
-            "presente"
+            "present"
             if (CAREER_OPS_DIR / "portals.yml").exists()
-            else "ausente no vendor",
+            else "absent in vendor",
             False,
         )
     )
@@ -1072,7 +1071,7 @@ def run_doctor(args) -> int:
         writable = True
     except Exception:
         writable = False
-    checks.append(("reports/ gravável", writable, str(reports), True))
+    checks.append(("reports/ writable", writable, str(reports), True))
     placeholder = (
         not profile
         or "preencha" in str(profile.get("name", "")).lower()
@@ -1080,11 +1079,11 @@ def run_doctor(args) -> int:
     )
     checks.append(
         (
-            "profile.json preenchido (não é o example)",
+            "profile.json filled (not the example)",
             not placeholder,
-            "copie config/profile.example.json para config/profile.json e preencha"
+            "copy config/profile.example.json to config/profile.json and fill it in"
             if placeholder
-            else "preenchido",
+            else "filled",
             False,
         )
     )
@@ -1118,34 +1117,34 @@ def run_doctor(args) -> int:
     ]
     checks.append(
         (
-            "Bases de API oficiais (sem override de teste)",
+            "Official API bases (no test override)",
             not overrides,
-            ", ".join(sorted(overrides)) + " ativo(s) — só para E2E/espelho"
+            ", ".join(sorted(overrides)) + " active(s) — E2E/mirror only"
             if overrides
-            else "nenhum override ativo",
+            else "no override active",
             False,
         )
     )
     checks.append(
         (
-            "NVIDIA_API_KEY (opcional)",
+            "NVIDIA_API_KEY (optional)",
             True,
-            "definida"
+            "defined"
             if os.environ.get("NVIDIA_API_KEY")
-            else "não definida; sem ela roda só com regras",
+            else "not defined; without it runs rules only",
             False,
         )
     )
     required_ok = True
     for name, passed, detail, required in checks:
-        label = "OK  " if passed else ("FALTA" if required else "PENDENTE")
+        label = "OK  " if passed else ("MISSING" if required else "PENDING")
         print(f"{label} {name}: {detail}")
         if required:
             required_ok = required_ok and passed
     print(
-        "\nAmbiente pronto."
+        "\nEnvironment ready."
         if required_ok
-        else "\nCorrija os itens FALTA acima (obrigatórios)."
+        else "\nFix the MISSING items above (required)."
     )
     return EXIT_OK if required_ok else EXIT_FAIL
 
@@ -1168,28 +1167,28 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     doctor = sub.add_parser(
-        "doctor", help="Confere ambiente, configs, currículo e dependências"
+        "doctor", help="Checks environment, configs, resume, and dependencies"
     )
     doctor.set_defaults(func=run_doctor, mutating=False)
 
     collect = sub.add_parser(
-        "collect", help="Coleta empresas mapeadas, pontua e gera o report de auditoria"
+        "collect", help="Collects mapped companies, scores, and generates audit report"
     )
     collect.add_argument(
-        "--demo", action="store_true", help="Usa vagas de exemplo (isolado)"
+        "--demo", action="store_true", help="Uses example jobs (isolated)"
     )
     collect.add_argument(
         "--use-nim",
         action="store_true",
-        help="Usa NVIDIA NIM nas vagas em revisão, se NVIDIA_API_KEY existir",
+        help="Uses NVIDIA NIM for jobs under review, if NVIDIA_API_KEY exists",
     )
     collect.add_argument(
-        "--reevaluate", action="store_true", help="Reavalia também vagas já coletadas"
+        "--reevaluate", action="store_true", help="Also reevaluates already collected jobs"
     )
     collect.set_defaults(func=lambda a: run_collect(a)[0], mutating=True)
 
     reev = sub.add_parser(
-        "reevaluate", help="Reavalia vagas já coletadas sem buscar de novo"
+        "reevaluate", help="Reevaluates already collected jobs without searching again"
     )
     reev.add_argument("--use-nim", action="store_true")
     reev.set_defaults(
@@ -1200,14 +1199,14 @@ def main(argv: list[str] | None = None) -> int:
         mutating=True,
     )
     report = sub.add_parser(
-        "report", help="Regera o report de auditoria a partir do banco"
+        "report", help="Regenerates audit report from the database"
     )
     report.set_defaults(
         func=lambda a: (write_report(connect()), EXIT_OK)[1], mutating=True
     )
 
     companies = sub.add_parser(
-        "companies", help="Gerencia a lista expansível de empresas-alvo"
+        "companies", help="Manages the expansible target-company list"
     )
     csub = companies.add_subparsers(dest="action", required=True)
     csub.add_parser("list")
@@ -1216,11 +1215,11 @@ def main(argv: list[str] | None = None) -> int:
     add.add_argument(
         "--ats",
         required=True,
-        help="greenhouse, lever, ashby, workable ou smartrecruiters",
+        help="greenhouse, lever, ashby, workable or smartrecruiters",
     )
     add.add_argument("--slug", required=True)
     add.add_argument("--tags", default="")
-    add.add_argument("--priority", type=int, default=3, help="1=alta, 3=média, 5=baixa")
+    add.add_argument("--priority", type=int, default=3, help="1=high, 3=medium, 5=low")
     add.add_argument("--careers-url", default="")
     add.add_argument("--notes", default="")
     for action in ["enable", "disable", "remove"]:
@@ -1234,51 +1233,51 @@ def main(argv: list[str] | None = None) -> int:
 
     discover = sub.add_parser(
         "discover",
-        help="Descoberta fora das empresas mapeadas: GitHub issues e importação do browser",
+        help="Discovery outside mapped companies: GitHub issues and browser import",
     )
     dsub = discover.add_subparsers(dest="action", required=True)
     dsub.add_parser(
-        "plan", help="Mostra fontes e queries para o Hermes buscar no browser"
+        "plan", help="Shows sources and queries for Hermes to search in the browser"
     )
     gh = dsub.add_parser(
-        "github", help="Coleta issues recentes dos repositórios de vagas configurados"
+        "github", help="Collects recent issues from configured job repositories"
     )
     gh.add_argument("--use-nim", action="store_true")
     impj = dsub.add_parser(
         "import",
-        help="Importa vagas extraídas pelo Hermes no browser (.json, .jsonl ou .csv)",
+        help="Imports jobs extracted by Hermes in the browser (.json, .jsonl or .csv)",
     )
     impj.add_argument("file")
     impj.add_argument("--use-nim", action="store_true")
     co = dsub.add_parser(
         "career-ops",
-        help="Importa saída do career-ops (arquivo ou pasta) para a mesma fila",
+        help="Imports career-ops output (file or folder) to the same queue",
     )
     co.add_argument("path")
     co.add_argument("--use-nim", action="store_true")
     cos = dsub.add_parser(
         "career-ops-scan",
-        help="Roda o scan do career-ops (vendor/) e atualiza a nota do dia",
+        help="Runs the career-ops scan (vendor/) and updates the daily note",
     )
     cos.add_argument(
         "--skip-scan",
         action="store_true",
-        help="Só importa data/pipeline.md, sem rodar o scan",
+        help="Only imports data/pipeline.md, without running the scan",
     )
     cos.add_argument("--use-nim", action="store_true")
     em = dsub.add_parser(
-        "email", help="Importa alertas de vaga de arquivo .eml, .mbox, .html ou .txt"
+        "email", help="Imports job alerts from .eml, .mbox, .html or .txt file"
     )
     em.add_argument("file")
     em.add_argument("--use-nim", action="store_true")
     discover.set_defaults(func=run_discover, mutating=True)
 
     prof = sub.add_parser(
-        "profile", help="Sincroniza critérios de avaliação a partir do currículo"
+        "profile", help="Syncs evaluation criteria from the resume"
     )
     psub = prof.add_subparsers(dest="action", required=True)
     sync = psub.add_parser(
-        "sync", help="Lê o currículo e atualiza skills/pesos/bloqueios"
+        "sync", help="Reads the resume and updates skills/weights/blockers"
     )
     sync.add_argument("--force", action="store_true")
     prof.set_defaults(
@@ -1288,22 +1287,22 @@ def main(argv: list[str] | None = None) -> int:
 
     audit = sub.add_parser(
         "audit",
-        help="Gera o report de auditoria (entregável central); aplicação é manual",
+        help="Generates audit report (central deliverable); application is manual",
     )
     audit.add_argument(
         "--collect",
         action="store_true",
-        help="Antes do report: coleta empresas mapeadas + GitHub Issues",
+        help="Before report: collects mapped companies + GitHub Issues",
     )
     audit.add_argument(
         "--use-nim",
         action="store_true",
-        help="Usa NVIDIA NIM nas vagas em revisão (com --collect)",
+        help="Uses NVIDIA NIM for jobs under review (with --collect)",
     )
     audit.set_defaults(func=run_audit, mutating=True)
 
     maint = sub.add_parser(
-        "maintenance", help="Backup datado do banco e poda de descrições antigas"
+        "maintenance", help="Dated backup of the database and pruning of old descriptions"
     )
     msub = maint.add_subparsers(dest="action", required=True)
     msub.add_parser("backup")
@@ -1322,8 +1321,8 @@ def main(argv: list[str] | None = None) -> int:
                 ).fetchone()[0]
                 if interrupted:
                     append_log(
-                        f"AVISO: {interrupted} rodada(s) anterior(es) não terminaram "
-                        "(status running) — estado recuperado nesta rodada"
+                        f"WARNING: {interrupted} previous round(s) did not finish "
+                        "(status running) — state recovered in this round"
                     )
                     conn.execute(
                         "UPDATE runs SET status='interrupted' WHERE status='running'"
@@ -1333,8 +1332,8 @@ def main(argv: list[str] | None = None) -> int:
                 try:
                     code = int(args.func(args) or 0)
                 except Exception:
-                    finish_run(conn, run_id, "falhou", EXIT_FAIL, "exceção não tratada")
-                    append_log(f"{args.cmd} FALHOU com exceção")
+                    finish_run(conn, run_id, "falhou", EXIT_FAIL, "unhandled exception")
+                    append_log(f"{args.cmd} FAILED with exception")
                     raise
                 finish_run(
                     conn, run_id, {0: "ok", 2: "parcial"}.get(code, "falhou"), code
@@ -1342,10 +1341,10 @@ def main(argv: list[str] | None = None) -> int:
                 return code
         return int(args.func(args) or 0)
     except RuntimeError as exc:
-        print(f"ERRO: {exc}")
+        print(f"ERROR: {exc}")
         return EXIT_LOCKED
     except FileNotFoundError as exc:
-        print(f"ERRO: arquivo não encontrado: {exc.filename or exc}")
+        print(f"ERROR: file not found: {exc.filename or exc}")
         return EXIT_FAIL
 
 

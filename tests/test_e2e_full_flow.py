@@ -584,9 +584,9 @@ class TestE2EFullFlow(unittest.TestCase):
 
     def test_01_doctor_e_profile_sync(self):
         result = self.cli("doctor", expect=0)
-        self.assertIn("Ambiente pronto.", result.stdout)
+        self.assertIn("Environment ready.", result.stdout)
         # Override de teste é visível, nunca silencioso.
-        self.assertIn("PENDENTE Bases de API oficiais", result.stdout)
+        self.assertIn("PENDING Official API bases", result.stdout)
         result = self.cli("profile", "sync", expect=0)
         self.assertIn("'synced': True", result.stdout)
         profile = json.loads((self.root / "config" / "profile.json").read_text())
@@ -601,7 +601,7 @@ class TestE2EFullFlow(unittest.TestCase):
 
     def test_02_etapa1_script_parcial_honesta(self):
         result = self.cli("audit", "--collect", expect=2)  # parcial: board+github
-        self.assertIn("ERRO GitHub", result.stdout)
+        self.assertIn("ERROR GitHub", result.stdout)
         note = self.note()
         self.assertIn("**Script:** Partial", note)
         self.assertIn("quebrado", note)  # board que falhou aparece
@@ -648,7 +648,7 @@ class TestE2EFullFlow(unittest.TestCase):
             url="https://jobs.smartrecruiters.com/seguradorateste/sr-alvo"
         )
         self.assertEqual(sr["decision"], "review")  # sem descrição, nunca descarte
-        self.assertIn("sem descrição", sr["gaps"])
+        self.assertIn("no description at source", sr["gaps"])
         gh = self.job_row(url="https://example.com/gh/999")
         self.assertEqual(gh["decision"], "priority")
         self.assertEqual(gh["company"], "Fintech GitHub")
@@ -847,7 +847,7 @@ class TestE2EFullFlow(unittest.TestCase):
         )
         conn.commit()
         result = self.cli("maintenance", "prune", "--days", "90", expect=0)
-        self.assertIn("descrições removidas de 1", result.stdout)
+        self.assertIn("descriptions removed from 1", result.stdout)
         row = self.job_row(title="Analista de Suporte 0")
         self.assertEqual(row["description"], "")
 
@@ -858,7 +858,7 @@ class TestE2EFullFlow(unittest.TestCase):
         with lock_path.open("w") as fh:
             fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
             result = self.cli("report", expect=3)
-            self.assertIn("já está em execução", result.stdout)
+            self.assertIn("already running", result.stdout)
 
     def test_11_envelhecimento_e_acumulado(self):
         conn = self.db()
