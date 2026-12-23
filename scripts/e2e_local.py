@@ -53,10 +53,10 @@ with tempfile.TemporaryDirectory() as tmp:
     report = render_audit_report(conn)
     total = conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
 
-assert total == 3, f"dedupe falhou: {total} vagas"
+assert total == 3, f"dedupe failed: {total} jobs"
 assert "## High Priority" in report and "Empresa Boa" in report
 low = report.split("## Low Priority")[1].split("## Discarded Jobs")[0]
 assert "Empresa Antiga" in low  # >14 days demotes to Low Priority
 assert "\nhttps://example.com/vagas/1\n" in report  # bare URL
 print(report)
-print("E2E audit local OK: descoberta, dedupe, avaliação e report.")
+print("E2E audit local OK: discovery, dedupe, evaluation, report.")
