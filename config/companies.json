@@ -1,5 +1,5 @@
 {
-  "_comment": "Registro expansível de empresas-alvo. Adicione pela CLI: companies add --name Empresa --ats greenhouse --slug empresa --tags brasil,fintech --priority 1. Campos: name, ats, slug, enabled, priority, tags, careers_url, notes, added_at, last_checked_at, last_jobs_found.",
+  "_comment": "Expansible target-company registry. Add via CLI: companies add --name Company --ats greenhouse --slug company --tags brazil,fintech --priority 1. Fields: name, ats, slug, enabled, priority, tags, careers_url, notes, added_at, last_checked_at, last_jobs_found.",
   "companies": [
     {
       "name": "BTG Pactual",

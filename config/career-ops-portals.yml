@@ -1,8 +1,8 @@
-# portals.yml do career-ops, pré-configurado para Backend Java Júnior/Pleno.
-# O setup.sh copia este arquivo para vendor/career-ops/portals.yml se ele
-# ainda não existir. Ajuste à vontade: o scan usa title_filter para filtrar
-# os títulos e tracked_companies/search_queries para descobrir vagas.
-# Referência completa: vendor/career-ops/templates/portals.example.yml
+# portals.yml for career-ops, pre-configured for Backend Java Junior/Pleno.
+# setup.sh copies this file to vendor/career-ops/portals.yml if it does not
+# exist yet. Adjust as desired: the scan uses title_filter to filter titles
+# and tracked_companies/search_queries to discover jobs.
+# Full reference: vendor/career-ops/templates/portals.example.yml
 
 title_filter:
   positive:
@@ -57,8 +57,8 @@ tracked_companies:
   - name: iFood
     careers_url: https://job-boards.greenhouse.io/ifoodcarreiras
     enabled: true
-  # Empresas FORA dos 22 boards da etapa 1 (verificadas respondendo nos ATS
-  # em 2026-12-19): é aqui que a etapa 3 agrega cobertura de verdade.
+  # Companies OUTSIDE the 22 stage-1 boards (verified responding on ATS
+  # on 2026-12-19): this is where stage 3 adds real coverage.
   - name: GitLab
     careers_url: https://job-boards.greenhouse.io/gitlab
     enabled: true

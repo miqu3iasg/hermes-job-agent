@@ -1,5 +1,5 @@
 {
-  "_comment": "Copie para config/profile.json e preencha com seus dados. profile.json fica fora do git e do zip (dados pessoais). Coloque o PDF do currículo em assets/ e ajuste resume_path.",
+  "_comment": "Copy to config/profile.json and fill in with your data. profile.json stays out of git and zip (personal data). Place the PDF resume in assets/ and adjust resume_path.",
   "name": "Seu Nome",
   "headline": "Desenvolvedor Backend Java",
   "email": "voce@exemplo.com",
