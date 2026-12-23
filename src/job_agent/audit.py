@@ -231,7 +231,7 @@ def load_stages(out_dir: Path) -> dict:
                               encoding="utf-8")
         except Exception:
             pass
-        print(f"AVISO: {path} corrompido; cópia em {backup}. Etapas voltam a pendente.")
+        print(f"WARNING: {path} corrupted; copy at {backup}. Stages return to pending.")
         return {}
 
 
@@ -786,5 +786,5 @@ def write_audit_report(conn, out_dir: Path | None = None,
     atomic_write_text(note_path, content)
     atomic_write_text(out_dir / "auditoria-vagas.md", content)
     atomic_write_text(out_dir / "fila.md", content)
-    print(f"Nota do dia: {note_path}")
+    print(f"Daily note: {note_path}")
     return note_path

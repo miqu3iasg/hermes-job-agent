@@ -876,14 +876,14 @@ def collect_ats(companies: dict, max_workers: int = 8) -> tuple[list[Job], list[
 BLOCKER_PATTERNS = [
     (r"gradua[cç][aã]o completa|superior completo|bacharelado completo|"
      r"forma[cç][aã]o superior (conclu[ií]da|completa)|bacharel em|"
-     r"ensino superior (completo|conclu[ií]do)", "exige graduação completa"),
+     r"ensino superior (completo|conclu[ií]do)", "requires completed degree"),
     (r"ingl[eê]s fluente|fluent english|english fluency|\bc1\b|\bc2\b|"
      r"ingl[eê]s avan[cç]ado (obrigat[oó]rio|imprescind[ií]vel)|"
-     r"reuni[oõ]es (di[aá]rias )?em ingl[eê]s", "exige inglês fluente/C1"),
+     r"reuni[oõ]es (di[aá]rias )?em ingl[eê]s", "requires fluent English/C1"),
     (r"angular.*(s[eê]nior|senior|especialista)|especialista.*angular",
-     "Angular sênior/especialista como requisito central"),
+     "senior Angular/specialist as central requirement"),
     (r"kubernetes.*(s[eê]nior|senior|especialista)|especialista.*kubernetes",
-     "Kubernetes sênior/especialista como requisito central"),
+     "senior Kubernetes/specialist as central requirement"),
 ]
 _NEGATION = re.compile(r"\b(nao|não|sem|nunca|dispensavel|dispensável|opcional)\b[^.]{0,40}$")
 _DESIRABLE = re.compile(r"\b(diferencial|desejavel|desejável|nice to have|plus|bonus|bônus)\b")
@@ -986,44 +986,44 @@ def evaluate(job: Job, profile: dict, settings: dict,
     blockers, strengths, gaps = [], [], []
 
     for pattern, label in BLOCKER_PATTERNS:
-        if "graduação completa" in label and profile.get("degree_completed"):
+        if "requires completed degree" in label and profile.get("degree_completed"):
             continue
-        if "inglês fluente" in label and profile.get("english_fluent"):
+        if "requires fluent English/C1" in label and profile.get("english_fluent"):
             continue
         for m in re.finditer(pattern, text):
             negated, desirable = _context_flags(text, m.start(), m.end())
             if negated:
                 continue
             if desirable:
-                gaps.append(f"{label} (citado como diferencial)")
+                gaps.append(f"{label} (cited as differential)")
             else:
                 blockers.append(label)
             break
 
     if re.search(r"\b(senior|sênior|sr\.?|spec|especialista|specialist|principal|staff|lead|líder|lider|master|arquiteto|architect)\b", title):
-        blockers.append("senioridade acima do alvo júnior/pleno")
+        blockers.append("seniority above junior/mid target")
     title_on_target = any(skill_pattern(t).search(title)
                           for t in profile.get("target_titles", [])) or (
         "backend" in title or "back-end" in title or (
             bool(skill_pattern("java").search(title))
             and any(w in title for w in ["desenvolved", "developer", "engineer", "engenheir"])))
     if not title_on_target:
-        gaps.append("título fora do alvo backend/Java")
+        gaps.append("title outside backend/Java target")
     primary_stack_mismatch = bool(re.search(
         r"c#|\.net|asp\.net|python|golang|\bgo\b|ruby|php|node\.?js|react|angular|vue|front-?end|ios|android|flutter|data engineer|engenheir\w* de dados",
         title)) and not skill_pattern("java").search(title)
     if primary_stack_mismatch:
-        blockers.append("stack principal fora do alvo Java/backend")
+        blockers.append("primary stack outside Java/backend target")
     intern_role = bool(re.search(r"\b(estagiario|estagiaria|trainee|aprendiz)\b", title))
     if intern_role:
-        blockers.append("estágio/trainee fora do alvo júnior/pleno")
+        blockers.append("internship/trainee outside junior/mid target")
     other_role = bool(re.search(
         r"\b(product manager|product owner|designer|ux|ui designer|analista de suporte|"
         r"suporte tecnico|qa|quality assurance|testador|scrum master|gerente|coordenador|"
         r"recrutador|vendedor|marketing|estagiario|estagiária|trainee)\b", title)) \
         and not skill_pattern("java").search(title) and "backend" not in title
     if other_role:
-        blockers.append("cargo fora do alvo (não é desenvolvimento backend/Java)")
+        blockers.append("role outside target (not backend/Java development)")
 
     scoring = profile.get("scoring_skills") or {norm(s): 4 for s in profile.get("skills_strong", [])}
     score = 0
@@ -1063,11 +1063,11 @@ def evaluate(job: Job, profile: dict, settings: dict,
     strengths.extend(sorted(matched))
     java_present = "java" in matched or _contains(text, "java")
     if not java_present:
-        gaps.append("Java não aparece")
+        gaps.append("Java does not appear")
         score -= 15
     if re.search(r"\b(junior|júnior|jr|pleno|pl|mid|mid-level)\b", title):
         score += 10
-        strengths.append("senioridade compatível")
+        strengths.append("compatible seniority")
 
     # Mode/city/contract/salary/years (profile criteria, H8).
     work_modes = profile.get("work_modes") or {}
@@ -1086,9 +1086,9 @@ def evaluate(job: Job, profile: dict, settings: dict,
         if any(city in place for city in hybrid_cities):
             strengths.append("híbrido em cidade-alvo")
         elif place.strip() and not re.search(r"\b(brasil|brazil|remoto)\b", place):
-            blockers.append(f"híbrido fora das cidades-alvo ({job.location or 'local não informado'})")
+            blockers.append(f"hybrid outside target cities ({job.location or 'location not informed'})")
         else:
-            gaps.append("híbrido sem cidade confirmada")
+            gaps.append("hybrid without confirmed city")
     if "brasil" in text or "brazil" in text:
         score += 3
 
@@ -1108,20 +1108,20 @@ def evaluate(job: Job, profile: dict, settings: dict,
         gaps.append(f"salário citado abaixo do piso (R$ {max(amounts):,.0f} < R$ {floor_clt:,.0f})".replace(",", "."))
     contract = norm(job.contract_type)
     if re.search(r"\b(pj|pessoa juridica)\b", contract) or re.search(r"\bcontrata[cç][aã]o pj\b|\bmodelo pj\b", text):
-        gaps.append("contrato PJ (CLT é a preferência)")
+        gaps.append("PJ contract (CLT is the preference)")
     years = [int(y) for y in re.findall(
         r"(?:minimo|min\.?|pelo menos|mais de|acima de)\s*(\d{1,2})\s*anos", text)]
     years += [int(y) for y in re.findall(r"(\d{1,2})\+?\s*anos de experiencia", text)]
     if years:
         required_years = max(years)
         if required_years >= 5:
-            blockers.append(f"exige {required_years}+ anos de experiência")
+            blockers.append(f"requires {required_years}+ years of experience")
         elif required_years >= 3:
-            gaps.append(f"exige {required_years} anos de experiência")
+            gaps.append(f"requires {required_years} years of experience")
 
     if re.search(r"\b(liderar|lideranca tecnica|liderança técnica)\b[^.]{0,40}\b(squad|time|equipe|tech lead)\b", text) \
             or re.search(r"\btech lead\b|\blider tecnico\b|\blíder técnico\b", text):
-        gaps.append("descrição pede liderança técnica (acima do alvo júnior/pleno)")
+        gaps.append("description asks for technical leadership (above junior/mid target)")
     for skill in profile.get("skills_studying", []):
         m = skill_pattern(skill).search(text)
         if not m:
@@ -1129,7 +1129,7 @@ def evaluate(job: Job, profile: dict, settings: dict,
         negated, desirable = _context_flags(text, m.start(), m.end())
         if negated:
             continue
-        gaps.append(f"{skill} em estudo")
+        gaps.append(f"{skill} studying")
         around = text[max(0, m.start() - 60):m.end() + 60]
         if _REQUIRED.search(around) and not desirable:
             score -= 4
@@ -1139,20 +1139,20 @@ def evaluate(job: Job, profile: dict, settings: dict,
     max_age = int(settings.get("max_job_age_days", 14))
     review_min = int(settings.get("review_min_score", 55))
     if age_days is None:
-        gaps.append("data de publicação não informada")
+        gaps.append("publication date not provided")
     elif age_days > max_age:
-        gaps.append(f"vaga antiga: {age_days} dias")
+        gaps.append(f"old job: {age_days} days")
     no_description = len((job.description or "").strip()) < 80
     if no_description:
-        gaps.append("sem descrição na fonte — revisar manualmente pelo link")
+        gaps.append("no description at source — review manually via link")
     mixed_level = bool(re.search(r"\b(pleno|pl|junior|júnior|jr|mid)\b", title))
     hard_blocker = primary_stack_mismatch or other_role or intern_role or (
-        any("senioridade acima" in b for b in blockers) and not mixed_level)
+        any("seniority above" in b for b in blockers) and not mixed_level)
     if hard_blocker:
         decision = "discard"
     elif age_days is not None and age_days > max_age:
         if blockers:
-            gaps.append("antiga E com bloqueio — conferir antes de investir tempo")
+            gaps.append("old AND with blocker — check before investing time")
         decision = "manual_old" if score >= review_min or (no_description and title_on_target) else "discard"
     elif score < 50 and not (no_description and title_on_target):
         # A blocker on an irrelevant job does not promote it to the review queue.
@@ -1177,7 +1177,7 @@ def evaluate(job: Job, profile: dict, settings: dict,
         decision = "review"
     else:
         decision = "discard"
-    sub = ", ".join(f"{k} {v}" for k, v in subscores.items()) or "sem skills"
-    rationale = (f"Score {score} (subscores: {sub}); forças: {', '.join(strengths[:6]) or 'nenhuma clara'}; "
-                 f"lacunas: {', '.join(gaps[:4]) or 'nenhuma'}.")
+    sub = ", ".join(f"{k} {v}" for k, v in subscores.items()) or "no skills"
+    rationale = (f"Score {score} (subscores: {sub}); strengths: {', '.join(strengths[:6]) or 'none clear'}; "
+                 f"gaps: {', '.join(gaps[:4]) or 'none'}.")
     return Evaluation(score, decision, blockers, strengths, gaps, rationale)

@@ -285,17 +285,17 @@ def sync_profile_from_resume(force: bool = False) -> dict:
         "reason": "",
     }
     if not path.exists():
-        result["reason"] = f"currículo não encontrado: {path}"
+        result["reason"] = f"resume not found: {path}"
         return result
     digest = file_hash(path)
     if not force and profile.get("resume_sha256") == digest:
-        result["reason"] = "currículo sem alteração"
+        result["reason"] = "resume unchanged"
         return result
     result["changed"] = True
     text = extract_resume_text(path)
     if not text:
         result["reason"] = (
-            "currículo mudou, mas não consegui extrair texto (instale poppler/pdftotext ou peça ao Hermes para atualizar profile.json)"
+            "resume changed, but I could not extract text (install poppler/pdftotext or ask Hermes to update profile.json)"
         )
         return result
     normalized = norm(text)
@@ -319,5 +319,5 @@ def sync_profile_from_resume(force: bool = False) -> dict:
         PROFILE_PATH, json.dumps(profile, ensure_ascii=False, indent=2) + "\n"
     )
     result["synced"] = True
-    result["reason"] = "critérios atualizados a partir do currículo"
+    result["reason"] = "criteria updated from resume"
     return result

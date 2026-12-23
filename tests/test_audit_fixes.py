@@ -31,7 +31,7 @@ class CriticalTest(unittest.TestCase):
     def test_c1_no_description_goes_to_review_not_discard(self):
         result = ev("Desenvolvedor Java Pleno", desc="", source="career-ops")
         self.assertEqual(result.decision, "review")
-        self.assertTrue(any("sem descrição" in g for g in result.gaps))
+        self.assertTrue(any("no description at source" in g for g in result.gaps))
 
     def test_c2_note_recomputes_age_and_separates_new(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,7 +63,7 @@ class CriticalTest(unittest.TestCase):
         self.assertNotIn("git", js.strengths)
         pm = ev("Product Manager Pleno")
         self.assertEqual(pm.decision, "discard")
-        self.assertTrue(any("cargo fora do alvo" in b for b in pm.blockers))
+        self.assertTrue(any("role outside target" in b for b in pm.blockers))
 
     def test_c4_dedupe_collisions_and_escapes(self):
         jr = Job("greenhouse", "X", "Desenvolvedor Java (Júnior)", "https://x/1")
@@ -206,14 +206,14 @@ class HighTest(unittest.TestCase):
         result = evaluate(Job("greenhouse", "X", "Desenvolvedor Backend Java Pleno",
                               "https://x/1", "Híbrido - São Paulo, SP", STRONG, NOW),
                           profile_hybrid, SETTINGS)
-        self.assertTrue(any("híbrido fora das cidades-alvo" in b for b in result.blockers))
+        self.assertTrue(any("hybrid outside target cities" in b for b in result.blockers))
         ok = evaluate(Job("greenhouse", "X", "Desenvolvedor Backend Java Pleno",
                           "https://x/2", "Híbrido - Salvador, BA", STRONG, NOW),
                       profile_hybrid, SETTINGS)
         self.assertFalse(any("híbrido" in b for b in ok.blockers))
         years = ev("Desenvolvedor Backend Java Pleno",
                    desc=STRONG + " mínimo 5 anos de experiência")
-        self.assertTrue(any("anos" in b for b in years.blockers))
+        self.assertTrue(any("years" in b for b in years.blockers))
 
     def test_h9_negation_and_desirable(self):
         negated = ev("Desenvolvedor Java Júnior",
@@ -224,7 +224,7 @@ class HighTest(unittest.TestCase):
         self.assertFalse(any("Kubernetes" in b for b in desirable.blockers))
         required = ev("Desenvolvedor Backend Java Pleno",
                       desc=STRONG + " Requisito obrigatório: Kubernetes em produção.")
-        self.assertTrue(any("kubernetes em estudo" in g for g in required.gaps))
+        self.assertTrue(any("kubernetes studying" in g for g in required.gaps))
 
     def test_h10_profile_sync_studying_context_and_truth_limits(self):
         detected, studying = detect_skills(

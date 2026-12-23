@@ -189,7 +189,7 @@ class TestM11Seniority(unittest.TestCase):
     def test_leadership_in_description_is_gap(self):
         ev = evaluate(job(desc=DESC + " Você vai liderar a squad de pagamentos."),
                       PROFILE, SETTINGS)
-        self.assertTrue(any("liderança" in g for g in ev.gaps))
+        self.assertTrue(any("technical leadership" in g for g in ev.gaps))
 
     def test_midia_does_not_gain_mid_bonus(self):
         ev = evaluate(job(title="Desenvolvedor Java Mídia", desc="Java."),
@@ -209,7 +209,7 @@ class TestM12Subscores(unittest.TestCase):
         ev = evaluate(job(desc=DESC + " Graduação completa obrigatória.", posted_at=old),
                       PROFILE, SETTINGS)
         self.assertEqual(ev.decision, "manual_old")
-        self.assertTrue(any("antiga E com bloqueio" in g for g in ev.gaps))
+        self.assertTrue(any("old AND with blocker" in g for g in ev.gaps))
 
 
 class TestL3Dates(unittest.TestCase):
