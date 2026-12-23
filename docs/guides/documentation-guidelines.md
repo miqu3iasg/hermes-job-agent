@@ -21,8 +21,8 @@ date: "2026-12-23"
   and state that relationship explicitly instead of duplicating the detail.
   When operational behavior changes, update the README in Portuguese in the
   same change.
-- **CLI user-facing strings stay in Portuguese** by the owner's decision;
-  the daily note is in English. Docstrings and code comments are en-US.
+- **CLI user-facing strings stay in English**; the daily note is in English.
+  Docstrings and code comments are en-US.
   `hermes/SKILL.md` and `hermes/cron-prompt.md` are operating instructions
   for Hermes in Portuguese; do not translate them as part of doc work.
 - `docs-lista-empresas-brasil.md` is a readable snapshot of the company

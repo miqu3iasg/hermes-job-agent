@@ -45,8 +45,8 @@ Use `.github/pull-request-template.md`. A good PR states:
    ([ADR-0001](../architecture/decisions/ADR-0001-audit-only-never-auto-apply.md)),
    centralized note rendering with honest stage status
    ([ADR-0002](../architecture/decisions/ADR-0002-daily-note-central-deliverable-centralized-rendering.md)),
-   no `vendor/`/`data/`/`reports/`/profile edits, Portuguese CLI strings
-   untouched, en-US docs/docstrings, docs updated in the same change.
+   no `vendor/`/`data/`/`reports/`/profile edits, CLI user-facing strings in English,
+   en-US docs/docstrings, docs updated in the same change.
 4. **Limitations / not verified** — anything that could not be checked
    locally, stated explicitly.
 

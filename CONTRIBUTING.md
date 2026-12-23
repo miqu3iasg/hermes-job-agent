@@ -6,8 +6,8 @@ long as they respect the project's hard constraints — most importantly:
 [ADR-0001](docs/architecture/decisions/ADR-0001-audit-only-never-auto-apply.md)).
 Read [AGENTS.md](AGENTS.md) first; it is the single source of instructions
 for humans and agents alike. The operational manual is
-[README.md](README.md) (in Portuguese, preserved by the owner's decision);
-the English documentation lives under [docs/](docs/overview/general-description.md).
+[README.md](README.md) (in English); the English documentation lives under
+[docs/](docs/overview/general-description.md).
 
 ## Getting set up
 
@@ -31,8 +31,8 @@ Optional keys (`NVIDIA_API_KEY`, `GITHUB_TOKEN`) go in a local `.env`
 ## Making a change
 
 1. Keep the change scoped. Do not edit `vendor/` (pinned third-party code),
-   and do not translate the Portuguese CLI strings or [README.md](README.md) —
-   both are deliberate (see [AGENTS.md](AGENTS.md)).
+   and do not translate README.md or CLI strings — both are now in English
+   (see [AGENTS.md](AGENTS.md)).
 2. Every module, class, function, and method gets an en-US Google-style
    docstring. New documentation is en-US with YAML front matter; follow
    [docs/guides/documentation-guidelines.md](docs/guides/documentation-guidelines.md).

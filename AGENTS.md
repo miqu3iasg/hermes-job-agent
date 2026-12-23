@@ -90,10 +90,9 @@ docs/              English documentation (overview, architecture, guides)
    messages. `config/profile.example.json` is the public template. The same
    applies to `assets/*.pdf`, `data/`, `reports/`, and `.env` (see
    `.gitignore`). Never invent personal facts; the profile is the only source.
-6. **CLI strings stay in Portuguese.** User-facing CLI output and help text
-   are Portuguese by the owner's decision. Do not translate them. The daily
-   note itself is in English — that is also deliberate. New documentation and
-   docstrings are en-US.
+6. **CLI strings stay in English.** User-facing CLI output and help text are
+   English. The daily note itself is in English — that is also deliberate.
+   New documentation and docstrings are en-US.
 7. **Deterministic rules decide.** Score, blockers, and decisions come from
    `core.py` rules. NIM is only an optional second opinion on jobs in review,
    with a per-round call cap and cached opinions; it never sets the score or
@@ -177,10 +176,8 @@ they produce. Details: [docs/guides/testing-guidelines.md](docs/guides/testing-g
 - **Docstrings:** every module, class, function, and method gets an English
   (en-US) docstring in Google style (`Args:`, `Returns:`, `Raises:` where
   applicable). Comments explain why, not what.
-- **Language split:** code identifiers and docstrings in English; CLI
-  user-facing strings in Portuguese (constraint 6); evaluation rationale and
-  blocker labels stored in the DB are currently Portuguese — keep them
-  consistent with existing values unless the owner decides otherwise.
+- **Language split:** code identifiers, CLI user-facing strings, docstrings,
+  and code comments in English (en-US).
 - Match the existing style: `from __future__ import annotations`, type hints
   on signatures, small functions, no new abstractions without need. There is
   no formatter configured, so do not reformat unrelated code.
