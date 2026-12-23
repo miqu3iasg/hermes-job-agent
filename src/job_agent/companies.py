@@ -97,12 +97,12 @@ def new_company(name: str, ats: str, slug: str, tags: list[str] | None = None,
     """
     ats = ats.strip().lower()
     if ats not in SUPPORTED_ATS:
-        raise ValueError(f"ATS não suportado: {ats}. Use: {', '.join(sorted(SUPPORTED_ATS))}")
+        raise ValueError(f"unsupported ATS: {ats}. Use: {', '.join(sorted(SUPPORTED_ATS))}")
     slug = slugify(slug)
     if not slug or not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", slug):
-        raise ValueError(f"Slug inválido: {slug!r} (use letras, números, . _ -)")
+        raise ValueError(f"invalid slug: {slug!r} (use letters, numbers, . _ -)")
     if careers_url and not careers_url.startswith(("https://", "http://")):
-        raise ValueError("careers_url precisa ser http/https")
+        raise ValueError("careers_url must be http/https")
     return {
         "name": name.strip(),
         "ats": ats,

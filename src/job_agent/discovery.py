@@ -41,7 +41,7 @@ def read_import_text(path: Path) -> str:
     """
     raw = path.read_bytes()
     if len(raw) > MAX_IMPORT_BYTES:
-        raise ValueError(f"arquivo de importação maior que {MAX_IMPORT_BYTES} bytes: {path.name}")
+        raise ValueError(f"import file larger than {MAX_IMPORT_BYTES} bytes: {path.name}")
     try:
         return raw.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -256,7 +256,7 @@ def load_discovered_file(path: Path, stats: dict | None = None) -> list[Job]:
         delimiter = ";" if sample.count(";") > sample.count(",") else ","
         rows = list(csv.DictReader(text.splitlines(), delimiter=delimiter))[:MAX_IMPORT_ROWS]
     else:
-        raise ValueError("Formato não suportado. Use .json, .jsonl ou .csv")
+        raise ValueError("unsupported format. Use .json, .jsonl or .csv")
     jobs = []
     for row in rows:
         if not isinstance(row, dict) or not row.get("title") or not row.get("url"):

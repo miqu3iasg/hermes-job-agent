@@ -277,7 +277,7 @@ def load_email_alerts(path: Path, stats: dict | None = None) -> list[Job]:
     jobs: list[Job] = []
     errors: list[str] = []
     if path.stat().st_size > 20_000_000:
-        raise ValueError("arquivo de alertas maior que 20 MB")
+        raise ValueError("alert file larger than 20 MB")
     if path.suffix.lower() == ".mbox":
         for message in list(mailbox.mbox(str(path)))[:500]:
             try:
